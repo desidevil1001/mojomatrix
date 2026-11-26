@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test Decode</title></head>
+<body>
+<canvas id="c"></canvas>
+<div id="status">testing...</div>
+<script>
+fetch('/test_frame.png')
+  .then(r => r.arrayBuffer())
+  .then(buf => {
+    // Exact logic from index-Cy2sskZV.js processMjpegData
+    const blob = new Blob([buf], { type: "image/jpeg" });
+    return createImageBitmap(blob);
+  })
+  .then(bmp => {
+    const canvas = document.getElementById('c');
+    canvas.width = bmp.width;
+    canvas.height = bmp.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bmp, 0, 0);
+    document.getElementById('status').innerText = `SUCCESS: decoded ${bmp.width}x${bmp.height}`;
+    console.log(`SUCCESS: decoded ${bmp.width}x${bmp.height}`);
+  })
+  .catch(err => {
+    document.getElementById('status').innerText = `ERROR: ${err.message}`;
+    console.error('ERROR:', err);
+  });
+</script>
+</body>
+</html>

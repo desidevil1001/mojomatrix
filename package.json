@@ -1,0 +1,43 @@
+{
+  "name": "mojomatrix",
+  "version": "1.0.0",
+  "description": "MojoMatrix — Unrestricted Industrial TikTok & Android Phone Matrix Automation Platform with Native MCP Agent Integration",
+  "main": "dist/main/index.js",
+  "type": "module",
+  "bin": {
+    "mojomatrix-mcp": "./dist/bin/mojomatrix-mcp.js",
+    "mojomatrix": "./dist/main/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main/index.js",
+    "mcp": "node dist/bin/mojomatrix-mcp.js",
+    "dev": "node --loader ts-node/esm src/main/index.ts"
+  },
+  "keywords": [
+    "tiktok-matrix",
+    "phone-automation",
+    "adb",
+    "scrcpy",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "clean-room"
+  ],
+  "author": "MojoMatrix Core Team",
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cors": "^9.0.1",
+    "@fastify/static": "^10.1.7",
+    "@fastify/websocket": "^10.0.1",
+    "@modelcontextprotocol/sdk": "^1.6.1",
+    "fastify": "^4.28.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/ws": "^8.5.10",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}
